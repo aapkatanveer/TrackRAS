@@ -1,0 +1,2291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#1E3A8A" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="TrackRAS" />
+  <title>TrackRAS — RAS 2026-27 Study Tracker</title>
+  <style>
+    /* =========================================================
+       DESIGN TOKENS — PURE LIGHT MODE ONLY (Paper & Royal Indigo)
+       ========================================================= */
+    :root {
+      --bg: #F8FAFC;
+      --surface: #FFFFFF;
+      --surface-soft: #F1F5F9;
+      --border: #E2E8F0;
+      --text: #0F172A;
+      --text-muted: #64748B;
+      --primary: #1E3A8A;
+      --primary-light: #EFF6FF;
+      --primary-border: #BFDBFE;
+      --amber: #D97706;
+      --amber-light: #FFFBEB;
+      --amber-border: #FDE68A;
+      --emerald: #059669;
+      --emerald-light: #ECFDF5;
+      --emerald-border: #A7F3D0;
+      --rose: #E11D48;
+      --rose-light: #FFF1F2;
+      --rose-border: #FECDD3;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+      --nav-height: 68px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* =========================================================
+       STICKY HEADER
+       ========================================================= */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 14px 12px;
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--primary-light);
+      border: 1px solid var(--primary-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--primary);
+      letter-spacing: -0.3px;
+      line-height: 1.1;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .countdown-pill {
+      background: var(--amber-light);
+      border: 1px solid var(--amber-border);
+      color: var(--amber);
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .header-progress {
+      max-width: 680px;
+      margin: 8px auto 0;
+    }
+
+    .header-progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    /* =========================================================
+       MAIN CONTAINER & TABS
+       ========================================================= */
+    .app-main {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 14px 14px calc(var(--nav-height) + 26px);
+    }
+
+    .tab-panel {
+      display: none;
+      animation: fadeIn 0.16s ease-out;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* =========================================================
+       COMMON COMPONENTS
+       ========================================================= */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 15px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .badge-indigo { background: var(--primary-light); color: var(--primary); border: 1px solid var(--primary-border); }
+    .badge-amber { background: var(--amber-light); color: var(--amber); border: 1px solid var(--amber-border); }
+    .badge-emerald { background: var(--emerald-light); color: var(--emerald); border: 1px solid var(--emerald-border); }
+    .badge-rose { background: var(--rose-light); color: var(--rose); border: 1px solid var(--rose-border); }
+    .badge-slate { background: var(--surface-soft); color: var(--text-muted); border: 1px solid var(--border); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      font-size: 13px;
+      font-weight: 700;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.1s ease;
+      font-family: inherit;
+      text-decoration: none;
+    }
+
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: var(--primary); color: #FFFFFF; }
+    .btn-outline { background: var(--surface); color: var(--text); border-color: var(--border); }
+    .btn-amber { background: var(--amber-light); color: var(--amber); border-color: var(--amber-border); }
+    .btn-emerald { background: var(--emerald); color: #FFFFFF; }
+    .btn-rose-outline { background: var(--rose-light); color: var(--rose); border-color: var(--rose-border); }
+    .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: var(--radius-sm); }
+    .btn-block { width: 100%; }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--surface-soft);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), #3B82F6);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .progress-fill.complete { background: var(--emerald); }
+
+    .check-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      border: 2px solid #CBD5E1;
+      background: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      cursor: pointer;
+      color: transparent;
+      font-size: 14px;
+      font-weight: 900;
+      transition: all 0.15s ease;
+    }
+
+    .check-btn.checked {
+      background: var(--emerald);
+      border-color: var(--emerald);
+      color: #FFFFFF;
+    }
+
+    /* =========================================================
+       TAB 1: TODAY
+       ========================================================= */
+    .backlog-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 13px 15px;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      margin-bottom: 12px;
+    }
+
+    .backlog-green { background: var(--emerald-light); border-color: var(--emerald-border); color: var(--emerald); }
+    .backlog-yellow { background: var(--amber-light); border-color: var(--amber-border); color: var(--amber); }
+    .backlog-red { background: var(--rose-light); border-color: var(--rose-border); color: var(--rose); }
+
+    .controls-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .toggle-pill {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px;
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .toggle-pill.active-holiday { background: var(--amber-light); border-color: var(--amber); color: var(--amber); }
+    .toggle-pill.active-friday { background: var(--emerald-light); border-color: var(--emerald); color: var(--emerald); }
+
+    .date-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      padding: 0 2px;
+    }
+
+    .date-text { font-size: 14px; font-weight: 800; color: var(--primary); }
+
+    .slot-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      margin-bottom: 10px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .slot-card.done {
+      background: var(--emerald-light);
+      border-color: var(--emerald-border);
+    }
+
+    .slot-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .slot-time {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--amber);
+      text-transform: uppercase;
+    }
+
+    .slot-subject {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text);
+      margin-top: 2px;
+    }
+
+    .slot-card.done .slot-subject {
+      text-decoration: line-through;
+      color: var(--emerald);
+    }
+
+    .slot-topic {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .slot-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .timer-box {
+      display: none;
+      margin-top: 10px;
+      padding: 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      text-align: center;
+    }
+
+    .timer-box.open { display: block; }
+
+    .timer-display {
+      font-size: 26px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    .special-slot {
+      background: var(--primary-light);
+      border: 1px dashed var(--primary-border);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .queued-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      margin-bottom: 12px;
+    }
+
+    /* =========================================================
+       TAB 2: SYLLABUS & EXPANDABLE CLASS DRAWER
+       ========================================================= */
+    .search-input, .form-input, .form-select, .form-textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 14px;
+      color: var(--text);
+      outline: none;
+      font-family: inherit;
+    }
+
+    .search-input:focus, .form-input:focus, .form-select:focus, .form-textarea:focus {
+      border-color: var(--primary);
+    }
+
+    .pills-scroll {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding: 8px 0 10px;
+      scrollbar-width: none;
+    }
+
+    .pills-scroll::-webkit-scrollbar { display: none; }
+
+    .filter-pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .filter-pill.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FFFFFF;
+    }
+
+    .subject-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      margin-bottom: 10px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .subject-click-area {
+      cursor: pointer;
+    }
+
+    .subject-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .subject-name {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .subject-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 5px;
+    }
+
+    .subject-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--surface-soft);
+      flex-wrap: wrap;
+    }
+
+    /* Full-Screen Subject Class Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.5);
+      z-index: 90;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .drawer-backdrop.open { display: flex; }
+
+    .drawer-sheet {
+      background: var(--bg);
+      width: 100%;
+      max-width: 680px;
+      height: 90vh;
+      border-radius: 20px 20px 0 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 -10px 30px rgba(15, 23, 42, 0.2);
+      animation: slideUp 0.2s ease-out;
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(30px); opacity: 0.7; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .drawer-header {
+      background: var(--surface);
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px 14px 30px;
+    }
+
+    .topic-group {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      margin-bottom: 10px;
+      overflow: hidden;
+    }
+
+    .topic-group-header {
+      padding: 11px 13px;
+      background: var(--surface-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .class-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 13px;
+      border-bottom: 1px solid var(--surface-soft);
+      cursor: pointer;
+    }
+
+    .class-row:last-child { border-bottom: none; }
+    .class-row.is-done { background: var(--emerald-light); }
+
+    /* =========================================================
+       TAB 3: PRE / MAINS
+       ========================================================= */
+    .sub-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--surface-soft);
+      padding: 4px;
+      border-radius: var(--radius-md);
+      margin-bottom: 12px;
+    }
+
+    .sub-tab-btn {
+      padding: 9px;
+      border-radius: 9px;
+      border: none;
+      background: transparent;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .sub-tab-btn.active {
+      background: var(--surface);
+      color: var(--primary);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .q-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      font-size: 13px;
+    }
+
+    .q-tag {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 3px;
+      display: block;
+    }
+
+    .upgrade-box {
+      margin-top: 10px;
+      background: var(--amber-light);
+      border: 1px solid var(--amber-border);
+      border-radius: var(--radius-md);
+      padding: 11px;
+    }
+
+    .upgrade-input {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--amber-border);
+      border-radius: var(--radius-sm);
+      background: #FFFFFF;
+      font-size: 12px;
+      margin-top: 6px;
+      font-family: inherit;
+    }
+
+    /* =========================================================
+       TAB 4: TESTS & SYNC
+       ========================================================= */
+    .form-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin: 10px 0 4px;
+    }
+
+    .subject-pick-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      max-height: 170px;
+      overflow-y: auto;
+      padding: 8px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+    }
+
+    .pick-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .setting-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 0;
+      border-bottom: 1px solid var(--surface-soft);
+    }
+
+    .setting-row:last-child { border-bottom: none; }
+
+    /* Toggle Switch */
+    .switch {
+      position: relative;
+      width: 44px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+
+    .switch input { opacity: 0; width: 0; height: 0; }
+
+    .slider {
+      position: absolute;
+      inset: 0;
+      background-color: #CBD5E1;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .slider:before {
+      content: "";
+      position: absolute;
+      height: 18px;
+      width: 18px;
+      left: 3px;
+      bottom: 3px;
+      background-color: white;
+      border-radius: 50%;
+      transition: 0.2s;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+    }
+
+    .switch input:checked + .slider { background-color: var(--primary); }
+    .switch input:checked + .slider:before { transform: translateX(20px); }
+
+    /* =========================================================
+       FIXED BOTTOM NAVIGATION
+       ========================================================= */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: var(--nav-height);
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      z-index: 50;
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    .nav-btn {
+      border: none;
+      background: transparent;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .nav-btn.active { color: var(--primary); }
+    .nav-btn svg { width: 21px; height: 21px; }
+
+    /* =========================================================
+       TOAST & MODALS
+       ========================================================= */
+    .toast {
+      position: fixed;
+      bottom: calc(var(--nav-height) + 14px);
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #0F172A;
+      color: #FFFFFF;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s ease;
+      z-index: 120;
+      max-width: 92vw;
+      text-align: center;
+      box-shadow: var(--shadow-md);
+    }
+
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 110;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-card {
+      background: #FFFFFF;
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      width: 100%;
+      max-width: 400px;
+      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.2);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP STICKY HEADER -->
+  <header class="app-header">
+    <div class="header-top">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 32 32" fill="none">
+            <path d="M4 9.5C4 8.4 4.9 7.5 6 7.5H12.5C14.4 7.5 16 9.1 16 11V24.5C16 23.4 14.9 22.5 13.5 22.5H6C4.9 22.5 4 21.6 4 20.5V9.5Z" stroke="#1E3A8A" stroke-width="2.2" fill="#FFFFFF"/>
+            <path d="M28 9.5C28 8.4 27.1 7.5 26 7.5H19.5C17.6 7.5 16 9.1 16 11V24.5C16 23.4 17.1 22.5 18.5 22.5H26C27.1 22.5 28 21.6 28 20.5V9.5Z" stroke="#1E3A8A" stroke-width="2.2" fill="#EFF6FF"/>
+            <path d="M10.5 16.5L14.5 20.5L25.5 7.5" stroke="#D97706" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M21 7.5H25.5V12" stroke="#D97706" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">TrackRAS</div>
+          <div class="brand-sub">RAS Pre + Mains 2026–27</div>
+        </div>
+      </div>
+      <div class="countdown-pill" id="headerCountdown">--d to Aug 1, 2027</div>
+    </div>
+    <div class="header-progress">
+      <div class="header-progress-meta">
+        <span id="headerProgressText">0 / 0 classes completed</span>
+        <span id="headerProgressPct" style="color:var(--primary);">0%</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="headerProgressBar" style="width:0%;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="app-main">
+
+    <!-- ==================== TAB 1: TODAY ==================== -->
+    <section id="tab-today" class="tab-panel active">
+      <!-- Udhar Box (Backlog) -->
+      <div class="backlog-card backlog-green" id="backlogCard">
+        <div>
+          <div style="font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:0.4px;">Backlog Box (Udhar Box)</div>
+          <div style="display:flex; align-items:baseline; gap:8px; margin-top:2px;">
+            <span style="font-size:22px; font-weight:900;" id="backlogCountVal">0</span>
+            <span style="font-size:12px; font-weight:700;" id="backlogStatusText">All Clear (0–3)</span>
+          </div>
+        </div>
+        <div style="display:flex; gap:6px;">
+          <button class="btn btn-sm btn-outline" onclick="adjustBacklog(-1)">-1 Cleared</button>
+          <button class="btn btn-sm btn-outline" onclick="adjustBacklog(1)">+1 Missed</button>
+        </div>
+      </div>
+
+      <!-- Action Bar -->
+      <div class="controls-row">
+        <button class="toggle-pill" id="holidayToggleBtn" onclick="toggleHoliday()">
+          <span>&#9728;&#65039;</span>
+          <span id="holidayBtnText">Mark Holiday</span>
+        </button>
+        <button class="toggle-pill" id="fridayToggleBtn" onclick="toggleFridayMode()">
+          <span>&#128331;</span>
+          <span id="fridayBtnText">Friday Mode: Off</span>
+        </button>
+      </div>
+
+      <!-- Date & Rule Guard Strip -->
+      <div class="date-strip">
+        <div class="date-text" id="currentDateLabel">Fri, 1 Jan 2027</div>
+        <span class="badge badge-indigo">Strict 1x (2h) &bull; Max-1 Guard</span>
+      </div>
+
+      <!-- Active Test Priority Banner -->
+      <div id="testPriorityBanner" style="display:none;" class="card"></div>
+
+      <!-- Daily 2+1+1 Timetable -->
+      <div id="dailySlotsContainer"></div>
+
+      <!-- Up Next Queue -->
+      <div class="queued-box" id="queuedNextBox"></div>
+
+      <!-- Optional Night Bonus Slot -->
+      <div id="nightBonusContainer" style="display:none;"></div>
+
+      <!-- End Day Button -->
+      <button class="btn btn-primary btn-block" onclick="endDayAndAdvance()" style="padding:13px; font-size:14px;">
+        End Day &amp; Generate Tomorrow's 2+1+1 &rarr;
+      </button>
+    </section>
+
+    <!-- ==================== TAB 2: SYLLABUS ==================== -->
+    <section id="tab-syllabus" class="tab-panel">
+      <input type="text" id="syllabusSearch" class="search-input" placeholder="Search 32 RAS subjects or tap any to open classes..." oninput="renderSyllabus()" />
+      <div class="pills-scroll" id="categoryPills"></div>
+      <div id="syllabusListContainer"></div>
+    </section>
+
+    <!-- ==================== TAB 3: PRE / MAINS ==================== -->
+    <section id="tab-premains" class="tab-panel">
+      <div class="card">
+        <div class="section-title" style="margin-bottom:8px;">Add &amp; Auto-Split Topic</div>
+        <input type="text" id="newTopicInput" class="form-input" placeholder="e.g. Fundamental Rights, Rajasthan Rivers..." style="margin-bottom:8px;" />
+        <div style="display:flex; gap:8px;">
+          <select id="newTopicType" class="form-select" style="flex:1;">
+            <option value="auto">Auto-Detect (Smart)</option>
+            <option value="both">Both (Pre + Mains)</option>
+            <option value="mains">Mains Only (Answer Writing)</option>
+            <option value="pre">Prelims Only (Book MCQs)</option>
+          </select>
+          <button class="btn btn-primary" onclick="addNewTopic()">Add</button>
+        </div>
+      </div>
+
+      <div class="sub-tabs">
+        <button class="sub-tab-btn active" id="subTabMains" onclick="setPreMainsTab('mains')">Mains Queue (Writing)</button>
+        <button class="sub-tab-btn" id="subTabPre" onclick="setPreMainsTab('pre')">Prelims Queue (MCQs)</button>
+      </div>
+
+      <div style="display:flex; gap:8px; margin-bottom:12px;">
+        <button class="filter-pill active" id="pmFilterPending" onclick="setPreMainsFilter('pending')">Pending</button>
+        <button class="filter-pill" id="pmFilterCompleted" onclick="setPreMainsFilter('completed')">Completed</button>
+        <button class="filter-pill" id="pmFilterAll" onclick="setPreMainsFilter('all')">All</button>
+      </div>
+
+      <div id="preMainsListContainer"></div>
+    </section>
+
+    <!-- ==================== TAB 4: TESTS & SYNC ==================== -->
+    <section id="tab-tests" class="tab-panel">
+      <!-- Auto Test Scheduler -->
+      <div class="card">
+        <div class="card-header">
+          <div class="section-title">Auto Test Scheduler</div>
+          <span class="badge badge-indigo">Max-1 Rule Guard</span>
+        </div>
+        <label class="form-label">Test Name</label>
+        <input type="text" id="testNameInput" class="form-input" placeholder="e.g. Monthly RAS Test 01" />
+
+        <label class="form-label">Test Date</label>
+        <input type="date" id="testDateInput" class="form-input" />
+
+        <label class="form-label">Select Priority Subjects</label>
+        <div class="subject-pick-grid" id="testSubjectPicker"></div>
+
+        <label class="form-label">Or Paste Syllabus Text</label>
+        <textarea id="testSyllabusText" class="form-textarea" rows="2" placeholder="e.g. Rajasthan Geography, Indian Polity, Medieval History..."></textarea>
+
+        <button class="btn btn-primary btn-block" style="margin-top:12px;" onclick="applyTestPriority()">
+          Apply Test Priority to Timetable
+        </button>
+      </div>
+
+      <!-- Upcoming Tests -->
+      <div class="card">
+        <div class="section-title" style="margin-bottom:8px;">Active Test Priorities</div>
+        <div id="upcomingTestsList"></div>
+      </div>
+
+      <!-- Study Settings -->
+      <div class="card">
+        <div class="section-title" style="margin-bottom:4px;">Study Settings</div>
+        <div class="setting-row">
+          <div>
+            <div style="font-size:14px; font-weight:700;">Night Bonus Slot (9:00–11:00 PM)</div>
+            <div style="font-size:12px; color:var(--text-muted);">Grade-3rd Common Topics. Never adds to Backlog if skipped.</div>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="nightBonusToggle" onchange="toggleNightBonus(this.checked)" />
+            <span class="slider"></span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Free Firebase Cloud Sync (REST - Zero SDK Crashes) -->
+      <div class="card">
+        <div class="card-header">
+          <div class="section-title">Free Firebase Cloud Sync</div>
+          <span class="badge badge-slate" id="syncStatusBadge">Local Only</span>
+        </div>
+        <p style="font-size:12px; color:var(--text-muted); margin-bottom:8px;">
+          Paste your free Firebase Realtime Database URL to auto-sync between iPhone &amp; Android with zero external SDKs.
+        </p>
+        <label class="form-label">Firebase Realtime DB URL</label>
+        <input type="url" id="fbUrlInput" class="form-input" placeholder="https://your-app-default-rtdb.firebaseio.com" />
+
+        <label class="form-label">Personal Sync Code (Any secret word)</label>
+        <input type="text" id="fbCodeInput" class="form-input" placeholder="e.g. tanveer_ras_2027" />
+
+        <div class="setting-row" style="padding:10px 0;">
+          <div style="font-size:13px; font-weight:700;">Auto-Push on Every Tick</div>
+          <label class="switch">
+            <input type="checkbox" id="fbAutoSyncToggle" onchange="saveSyncConfig()" />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:6px;">
+          <button class="btn btn-primary btn-sm" onclick="pushToFirebase(false)">Push to Cloud</button>
+          <button class="btn btn-outline btn-sm" onclick="pullFromFirebase()">Pull from Cloud</button>
+        </div>
+      </div>
+
+      <!-- 1-Click Backup & Reset -->
+      <div class="card">
+        <div class="section-title" style="margin-bottom:10px;">Backup &amp; Restore</div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:12px;">
+          <button class="btn btn-outline btn-sm" onclick="exportBackup()">Export JSON</button>
+          <button class="btn btn-outline btn-sm" onclick="openImportModal()">Import Backup</button>
+        </div>
+        <button class="btn btn-rose-outline btn-sm btn-block" onclick="openResetModal()">Reset All Data to Initial State</button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- EXPANDABLE SUBJECT CLASS-BY-CLASS DRAWER -->
+  <div id="subjectDrawer" class="drawer-backdrop" onclick="if(event.target===this) closeSubjectDrawer()">
+    <div class="drawer-sheet">
+      <div class="drawer-header">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
+          <div>
+            <div style="font-size:17px; font-weight:800; color:var(--primary);" id="drawerSubjTitle">Subject</div>
+            <div style="font-size:12px; font-weight:600; color:var(--text-muted);" id="drawerSubjStats">0 / 0 classes completed</div>
+          </div>
+          <button class="btn btn-sm btn-outline" onclick="closeSubjectDrawer()">Close &times;</button>
+        </div>
+        <div class="progress-track" style="margin:8px 0;">
+          <div class="progress-fill" id="drawerProgressBar" style="width:0%;"></div>
+        </div>
+        <div style="display:flex; align-items:center; justify-content:space-between; padding-top:4px;">
+          <span style="font-size:13px; font-weight:700; color:var(--text);">Hide Completed Classes</span>
+          <label class="switch">
+            <input type="checkbox" id="hideCompletedToggle" onchange="toggleHideCompleted(this.checked)" />
+            <span class="slider"></span>
+          </label>
+        </div>
+      </div>
+      <div class="drawer-body" id="drawerClassList"></div>
+    </div>
+  </div>
+
+  <!-- FIXED 4-TAB BOTTOM NAV -->
+  <nav class="bottom-nav" aria-label="Primary Navigation">
+    <button class="nav-btn active" data-tab="today" onclick="switchTab('today')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+      <span>Today</span>
+    </button>
+    <button class="nav-btn" data-tab="syllabus" onclick="switchTab('syllabus')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+      <span>Syllabus</span>
+    </button>
+    <button class="nav-btn" data-tab="premains" onclick="switchTab('premains')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+      <span>Pre / Mains</span>
+    </button>
+    <button class="nav-btn" data-tab="tests" onclick="switchTab('tests')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"></path><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
+      <span>Tests &amp; Sync</span>
+    </button>
+  </nav>
+
+  <!-- TOAST -->
+  <div id="toast" class="toast"></div>
+
+  <!-- IMPORT MODAL -->
+  <div id="importModal" class="modal-backdrop">
+    <div class="modal-card">
+      <div style="font-size:16px; font-weight:800; margin-bottom:6px;">Import Backup (JSON)</div>
+      <div style="font-size:12px; color:var(--text-muted); margin-bottom:10px;">Choose a backup file or paste exported JSON below.</div>
+      <input type="file" accept=".json,application/json" style="width:100%; font-size:12px; margin-bottom:8px;" onchange="handleImportFile(event)" />
+      <textarea id="importJsonText" class="form-textarea" rows="5" placeholder='{"completed": ...}'></textarea>
+      <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:12px;">
+        <button class="btn btn-outline btn-sm" onclick="closeModal('importModal')">Cancel</button>
+        <button class="btn btn-primary btn-sm" onclick="confirmImport()">Restore</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESET MODAL -->
+  <div id="resetModal" class="modal-backdrop">
+    <div class="modal-card">
+      <div style="font-size:16px; font-weight:800; color:var(--rose); margin-bottom:6px;">Reset All TrackRAS Data?</div>
+      <div style="font-size:13px; color:var(--text-muted); margin-bottom:14px;">This restores TrackRAS to your initial Jan 1, 2027 study state.</div>
+      <div style="display:flex; justify-content:flex-end; gap:8px;">
+        <button class="btn btn-outline btn-sm" onclick="closeModal('resetModal')">Cancel</button>
+        <button class="btn btn-rose-outline btn-sm" onclick="confirmReset()">Yes, Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================
+       1. STATIC METADATA: ALL 32 RAS SUBJECTS & TOPIC BREAKDOWNS
+       ========================================================= */
+    const STORAGE_KEY = 'trackras_v2_state';
+    const TARGET_EXPIRY = new Date('2027-08-01T00:00:00');
+
+    const SUBJECT_DEFS = [
+      { id: 'raj_geo', name: 'Rajasthan Geography', category: 'Rajasthan Special', total: 85, grade3: true,
+        topics: [
+          ['Samanya Parichay', 4], ['Sthiti-Vistar', 8], ['Thar Desert', 6], ['Aravalli', 8],
+          ['Nadiyan-Jheelein', 11], ['Jalvayu', 6], ['Vanaspati', 3], ['Vanyajeev', 5],
+          ['Mrida', 2], ['Krishi-Faslein', 6], ['Jansankhya', 6], ['Khanij', 7],
+          ['Paryatan', 3], ['Sinchai & Jal Sanrakshan', 5], ['Pashudhan', 2], ['Bhu-Virasat Sthal', 1], ['Pathyakram / Rev', 2]
+        ]
+      },
+      { id: 'raj_hist', name: 'Rajasthan History', category: 'Rajasthan Special', total: 93, grade3: true,
+        topics: [
+          ['Pathyakram', 1], ['1857 ki Kranti', 7], ['Janjati Andolan', 2], ['Kisan Andolan', 8],
+          ['Prajamandal', 7], ['Raj. Ekikaran', 5], ['Chauhan Vansh', 14], ['Guhil Vansh', 23],
+          ['Rathore Vansh', 12], ['Kachhwaha Vansh', 7], ['Prachin Sabhyatayein', 4], ['Gurjar-Pratihar', 2], ['Marathon', 1]
+        ]
+      },
+      { id: 'raj_art', name: 'Rajasthan Art & Culture', category: 'Rajasthan Special', total: 82, grade3: true,
+        topics: [
+          ['Chitrakala', 7], ['Durg', 11], ['Vastu', 2], ['Mandir', 6], ['Lok Kala', 3],
+          ['Nritya', 6], ['Natya', 2], ['Vadyayantra', 4], ['Mele-Tyohar', 7], ['Riti-Riwaj', 3],
+          ['Veshbhusha', 3], ['Loksant', 4], ['Lokdeviyan', 4], ['Lokdevta', 8], ['Bhasha-Sahitya', 7],
+          ['Hastkala', 2], ['Janjatiyan', 3]
+        ]
+      },
+      { id: 'raj_pol', name: 'Rajasthan Polity', category: 'Rajasthan Special', total: 14, grade3: true,
+        topics: [['Rajyapal', 5], ['Panchayati Raj', 3], ['Rajya Sachivalaya', 4], ['Sambhag', 2]]
+      },
+      { id: 'raj_eco', name: 'Rajasthan Economy', category: 'Rajasthan Special', total: 40, live: true,
+        topics: [['Pathyakram', 3], ['Aarthik Samvriddhi', 6], ['Raj. Krishi', 2], ['Economic Review', 2], ['Upcoming Live Classes', 27]]
+      },
+      { id: 'anc_hist', name: 'Ancient India (Prachin Bharat)', category: 'History', total: 82,
+        topics: [['Complete Ancient India Course', 82]]
+      },
+      { id: 'med_hist', name: 'Medieval India (Madhyakalin Bharat)', category: 'History', total: 44,
+        topics: [['Delhi Sultanate', 21], ['Mughal Part-1', 10], ['Bhakti Andolan', 8], ['Sufi Andolan', 5]]
+      },
+      { id: 'mod_hist', name: 'Modern India (Aadhunik Bharat)', category: 'History', total: 56,
+        topics: [['Pathyakram', 1], ['European Companies', 10], ['1857 ki Kranti', 5], ['Samajik-Dharmik Sudhar', 21], ['Rashtriya Andolan', 17], ['Marathon', 2]]
+      },
+      { id: 'world_hist', name: 'World History', category: 'History', total: 25, live: true,
+        topics: [['World History Live Classes', 25]]
+      },
+      { id: 'world_geo', name: 'World Geography', category: 'Geo/Polity/Eco', total: 31,
+        topics: [['Complete World Geography', 31]]
+      },
+      { id: 'ind_geo', name: 'Indian Geography', category: 'Geo/Polity/Eco', total: 31,
+        topics: [['Sthiti-Vistar', 4], ['Bhautik Pradesh', 14], ['Bharat ki Jalvayu', 13]]
+      },
+      { id: 'ind_pol', name: 'Indian Polity', category: 'Geo/Polity/Eco', total: 77, max1: true,
+        topics: [['Samvidhan Nirman ki Prakriya', 7], ['Sangh v Rajya', 1], ['Maulik Adhikar', 9], ['DPSP', 4], ['Maulik Kartavya', 1], ['Rashtrapati', 8], ['Sansad & Remaining Polity', 47]]
+      },
+      { id: 'ir', name: 'International Relations', category: 'Geo/Polity/Eco', total: 14,
+        topics: [['International Relations Modules', 14]]
+      },
+      { id: 'ind_eco', name: 'Indian Economy', category: 'Geo/Polity/Eco', total: 68,
+        topics: [['Complete Indian Economy', 68]]
+      },
+      { id: 'world_eco', name: 'World Economics', category: 'Geo/Polity/Eco', total: 16,
+        topics: [['World Economics Modules', 16]]
+      },
+      { id: 'bio_env', name: 'Biology & Environment (Jeev Vigyan)', category: 'Science & Tech', total: 53,
+        topics: [['Biology & Environment Course', 53]]
+      },
+      { id: 'chem', name: 'Chemistry (Rasayan Vigyan)', category: 'Science & Tech', total: 44,
+        topics: [['Chemistry Course', 44]]
+      },
+      { id: 'phy', name: 'Physics (Bhautik Vigyan)', category: 'Science & Tech', total: 23,
+        topics: [['Physics Course', 23]]
+      },
+      { id: 'bot_space', name: 'Botany & Space Tech', category: 'Science & Tech', total: 36,
+        topics: [['Botany & Space Tech Course', 36]]
+      },
+      { id: 'ict_def', name: 'ICT & Defence', category: 'Science & Tech', total: 13,
+        topics: [['ICT & Defence Course', 13]]
+      },
+      { id: 'ethics', name: 'Ethics (Nitishastra)', category: 'Mains Core', total: 46,
+        topics: [['Ethics Complete Course', 46]]
+      },
+      { id: 'pub_ad', name: 'Public Administration (Lok Prashasan)', category: 'Mains Core', total: 44,
+        topics: [['Public Administration Course', 44]]
+      },
+      { id: 'socio', name: 'Sociology (Samajshastra)', category: 'Mains Core', total: 25,
+        topics: [['Sociology Course', 25]]
+      },
+      { id: 'acc_aud', name: 'Accounting & Auditing', category: 'Mains Core', total: 21,
+        topics: [['Accounting & Auditing Course', 21]]
+      },
+      { id: 'law', name: 'Law (Vidhi)', category: 'Mains Core', total: 19,
+        topics: [['Law Course', 19]]
+      },
+      { id: 'vyavahar', name: 'Behaviour (Vyavahar)', category: 'Mains Core', total: 24,
+        topics: [['Complete Behaviour / Vyavahar', 24]]
+      },
+      { id: 'hindi', name: 'Samanya Hindi', category: 'Paper-IV & Aptitude', total: 39,
+        topics: [['Samanya Hindi Course', 39]]
+      },
+      { id: 'english', name: 'General English', category: 'Paper-IV & Aptitude', total: 44,
+        topics: [['General English Course', 44]]
+      },
+      { id: 'maths', name: 'Maths (Selective Prelims)', category: 'Paper-IV & Aptitude', total: 25, max1: true,
+        topics: [['Selective Prelims Maths', 25]]
+      },
+      { id: 'reasoning', name: 'Reasoning', category: 'Paper-IV & Aptitude', total: 29, max1: true,
+        topics: [['Disha', 4], ['Blood Relation', 6], ['Coding-Decoding', 4], ['Shrinkhala', 3], ['Venn Diagram', 2], ['Kathan Nishkarsh', 9], ['Complete Revision', 1]]
+      },
+      { id: 'current', name: 'Current Affairs', category: 'Paper-IV & Aptitude', total: 16,
+        topics: [['Current Affairs Compilations', 16]]
+      },
+      { id: 'essay', name: 'Answer Writing & Essay', category: 'Paper-IV & Aptitude', total: 20,
+        topics: [['Answer Writing & Essay Practice', 20]]
+      }
+    ];
+
+    // Helper: create array [1, 2, ..., n]
+    function range(n) {
+      const arr = [];
+      for (let i = 1; i <= n; i++) arr.push(i);
+      return arr;
+    }
+
+    // Map flat 1-based class index to { topicName, topicClassNum, topicTotal }
+    function getClassDetails(subjDef, flatIdx) {
+      let running = 0;
+      for (const [tName, tCount] of subjDef.topics) {
+        if (flatIdx <= running + tCount) {
+          return { topicName: tName, topicClassNum: flatIdx - running, topicTotal: tCount };
+        }
+        running += tCount;
+      }
+      return { topicName: subjDef.name, topicClassNum: flatIdx, topicTotal: subjDef.total };
+    }
+
+    function getInitialTopics() {
+      return [
+        {
+          id: 't1', name: 'Bhakti Andolan', subject: 'Medieval India', type: 'both',
+          preDone: false, qaDone: false, awDone: false,
+          q2: 'Differentiate between Nirguna and Saguna Bhakti traditions in 15 words.',
+          q5: 'Discuss the role of Sant Kabir and Mirabai in promoting social harmony in medieval India (50 words).',
+          q10: 'Evaluate the socio-cultural impact of the Bhakti Movement on medieval Indian society and regional languages (100 words).',
+          upgrades: ['', '', '']
+        },
+        {
+          id: 't2', name: 'Samvidhan Nirman ki Prakriya', subject: 'Indian Polity', type: 'both',
+          preDone: false, qaDone: false, awDone: false,
+          q2: 'Mention the significance of the Objective Resolution moved by Jawaharlal Nehru (15 words).',
+          q5: 'Highlight the key features of the Constituent Assembly and the role of the Drafting Committee (50 words).',
+          q10: 'Critically examine the major criticisms leveled against the Constituent Assembly of India (100 words).',
+          upgrades: ['', '', '']
+        },
+        {
+          id: 't3', name: 'Bharat ki Jalvayu', subject: 'Indian Geography', type: 'both',
+          preDone: false, qaDone: false, awDone: false,
+          q2: 'What is Western Disturbance (Mavath) and its impact on Rajasthan? (15 words)',
+          q5: 'Explain the mechanism of El-Nino and its effect on the Indian Southwest Monsoon (50 words).',
+          q10: 'Describe Koppen’s climatic classification of India with special reference to Rajasthan’s agro-climatic zones (100 words).',
+          upgrades: ['', '', '']
+        },
+        {
+          id: 't4', name: 'Maulik Adhikar (Fundamental Rights)', subject: 'Indian Polity', type: 'both',
+          preDone: false, qaDone: false, awDone: false,
+          q2: 'What is the Doctrine of Basic Structure? (15 words)',
+          q5: 'Explain the scope of Right to Life and Personal Liberty under Article 21 (50 words).',
+          q10: 'Discuss the constitutional remedies under Article 32 and their role in protecting Fundamental Rights (100 words).',
+          upgrades: ['', '', '']
+        },
+        {
+          id: 't5', name: '1857 ki Kranti', subject: 'Modern India', type: 'both',
+          preDone: false, qaDone: false, awDone: false,
+          q2: 'Name two major centres of the 1857 Revolt in Rajasthan and their leaders (15 words).',
+          q5: 'Discuss the immediate and socio-religious causes of the Revolt of 1857 (50 words).',
+          q10: 'Analyze the nature, limitations, and long-term administrative consequences of the Revolt of 1857 (100 words).',
+          upgrades: ['', '', '']
+        },
+        {
+          id: 't6', name: 'Rajasthan Ekikaran', subject: 'Rajasthan History', type: 'both',
+          preDone: false, qaDone: false, awDone: false,
+          q2: 'Which princely states formed the Matsya Sangh in March 1948? (15 words)',
+          q5: 'Discuss the role of Sardar Patel and V.P. Menon in the integration of Rajasthan (50 words).',
+          q10: 'Trace the seven stages of the unification of Rajasthan from 1948 to 1956 (100 words).',
+          upgrades: ['', '', '']
+        },
+        {
+          id: 't7', name: 'Ethics Foundations', subject: 'Ethics (Nitishastra)', type: 'mains',
+          preDone: false, qaDone: false, awDone: false,
+          q2: 'Define Nishkama Karma as taught in the Bhagavad Gita (15 words).',
+          q5: 'Explain the importance of integrity and impartiality in public administration (50 words).',
+          q10: 'Discuss Mahatma Gandhi’s concept of Seven Social Sins and its relevance to modern civil servants (100 words).',
+          upgrades: ['', '', '']
+        },
+        {
+          id: 't8', name: 'Blood Relation', subject: 'Reasoning', type: 'pre',
+          preDone: false, qaDone: false, awDone: false,
+          q2: '', q5: '', q10: '', upgrades: ['', '', '']
+        }
+      ];
+    }
+
+    function getInitialState() {
+      return {
+        currentDate: '2027-01-01',
+        backlog: 0,
+        isHoliday: false,
+        fridayMode: false,
+        nightBonusEnabled: false,
+        nightBonusDone: false,
+        hideCompletedInDrawer: false,
+        // Exact pre-marked completed class indices per subject
+        completed: {
+          raj_art: range(7),       // Chitrakala (1-7)
+          med_hist: range(34),     // Delhi Sultanate (21) + Mughal Pt-1 (10) + Bhakti Andolan (1-3) -> Next is Class 4 (35) & Class 5 (36)
+          mod_hist: range(16),     // Pathyakram (1) + European Co (10) + 1857 (5)
+          world_geo: range(31),    // All 31 Done
+          ind_geo: range(24),      // Sthiti-Vistar (4) + Bhautik Pradesh (14) + Jalvayu (1-6) -> Next is Class 7 (25)
+          ind_pol: range(2),       // Samvidhan Nirman (1-2) -> Next is Class 3 (3)
+          vyavahar: range(24),     // All 24 Done
+          reasoning: range(7)      // Disha (4) + Blood Relation (1-3) -> Next is Class 4 (8)
+        },
+        // Track classes completed TODAY so they remain visible as checked cards until End Day
+        todayDoneKeys: [],
+        pdfSaved: { world_geo: true, vyavahar: true },
+        revisions: { med_hist: 1, world_geo: 1, vyavahar: 1 },
+        topics: getInitialTopics(),
+        tests: [],
+        prioritySubjectIds: [],
+        syncConfig: { url: '', code: '', auto: false }
+      };
+    }
+
+    /* =========================================================
+       2. STATE MANAGEMENT & PERSISTENCE
+       ========================================================= */
+    let state = loadState();
+    let activeCategory = 'All';
+    let activePreMainsTab = 'mains';
+    let activePreMainsFilter = 'pending';
+    let expandedTopicIds = {};
+    let activeDrawerSubjectId = null;
+    const timers = {};
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.completed && typeof parsed.completed === 'object') {
+            return Object.assign(getInitialState(), parsed);
+          }
+        }
+      } catch (e) {
+        console.error('Load error:', e);
+      }
+      return getInitialState();
+    }
+
+    function saveState(skipAutoPush) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.error('Save error:', e);
+      }
+      if (!skipAutoPush && state.syncConfig && state.syncConfig.auto && state.syncConfig.url && state.syncConfig.code) {
+        pushToFirebase(true);
+      }
+    }
+
+    function isClassDone(subjId, flatIdx) {
+      const arr = state.completed[subjId];
+      return Array.isArray(arr) && arr.includes(flatIdx);
+    }
+
+    function setClassDone(subjId, flatIdx, done, fromToday) {
+      if (!Array.isArray(state.completed[subjId])) state.completed[subjId] = [];
+      const arr = state.completed[subjId];
+      const key = subjId + ':' + flatIdx;
+      if (done) {
+        if (!arr.includes(flatIdx)) arr.push(flatIdx);
+        if (fromToday && !state.todayDoneKeys.includes(key)) state.todayDoneKeys.push(key);
+      } else {
+        state.completed[subjId] = arr.filter(x => x !== flatIdx);
+        state.todayDoneKeys = state.todayDoneKeys.filter(k => k !== key);
+      }
+    }
+
+    function getSubjectDoneCount(subjId) {
+      return Array.isArray(state.completed[subjId]) ? state.completed[subjId].length : 0;
+    }
+
+    function getNextPendingIndices(subjDef, limit, excludeSet) {
+      const out = [];
+      const doneArr = state.completed[subjDef.id] || [];
+      for (let i = 1; i <= subjDef.total; i++) {
+        const key = subjDef.id + ':' + i;
+        if (!doneArr.includes(i) && (!excludeSet || !excludeSet.has(key))) {
+          out.push(i);
+          if (out.length >= limit) break;
+        }
+      }
+      return out;
+    }
+
+    /* =========================================================
+       3. DYNAMIC 2+1+1 TIMETABLE GENERATOR
+       ========================================================= */
+    function computeTodaySchedule() {
+      const times = ['8:00 – 10:00 AM', '10:15 – 12:15 PM', '1:15 – 3:15 PM', '3:30 – 5:30 PM'];
+      const slots = [];
+      const usedKeys = new Set();
+      const usedMax1 = new Set();
+
+      // 1. Keep classes already ticked TODAY at the top so user sees today's completed work
+      state.todayDoneKeys.forEach(key => {
+        if (slots.length >= 4) return;
+        const [sid, idxStr] = key.split(':');
+        const idx = parseInt(idxStr, 10);
+        const def = SUBJECT_DEFS.find(s => s.id === sid);
+        if (!def) return;
+        if (def.max1) usedMax1.add(sid);
+        usedKeys.add(key);
+        const det = getClassDetails(def, idx);
+        slots.push({
+          key, time: times[slots.length], subjectId: sid, subjectName: def.name,
+          flatIdx: idx, topic: `${det.topicName} (Class ${det.topicClassNum} of ${det.topicTotal})`,
+          done: true
+        });
+      });
+
+      // 2. Build priority subject order
+      const defaultOrder = ['med_hist', 'ind_geo', 'ind_pol', 'reasoning', 'raj_geo', 'raj_art', 'mod_hist', 'ind_eco', 'ethics', 'hindi'];
+      const order = [...(state.prioritySubjectIds || []), ...defaultOrder];
+      SUBJECT_DEFS.forEach(s => { if (!order.includes(s.id)) order.push(s.id); });
+
+      // 3. Fill remaining slots up to 4 respecting 2+1+1 and Max-1 Rule Guard
+      for (const sid of order) {
+        if (slots.length >= 4) break;
+        const def = SUBJECT_DEFS.find(s => s.id === sid);
+        if (!def) continue;
+        if (def.max1 && usedMax1.has(sid)) continue;
+
+        const needTwo = (slots.length === 0 && !def.max1);
+        const nextList = getNextPendingIndices(def, needTwo ? 2 : 1, usedKeys);
+        if (nextList.length === 0) continue;
+
+        nextList.forEach(idx => {
+          if (slots.length >= 4) return;
+          const key = sid + ':' + idx;
+          usedKeys.add(key);
+          if (def.max1) usedMax1.add(sid);
+          const det = getClassDetails(def, idx);
+          slots.push({
+            key, time: times[slots.length], subjectId: sid, subjectName: def.name,
+            flatIdx: idx, topic: `${det.topicName} (Class ${det.topicClassNum} of ${det.topicTotal})`,
+            done: false
+          });
+        });
+      }
+
+      // 4. Determine "Up Next" Queue preview
+      let upNext = null;
+      for (const sid of order) {
+        const def = SUBJECT_DEFS.find(s => s.id === sid);
+        if (!def) continue;
+        if (slots.some(sl => sl.subjectId === sid)) continue;
+        const nextOne = getNextPendingIndices(def, 1, usedKeys);
+        if (nextOne.length > 0) {
+          const det = getClassDetails(def, nextOne[0]);
+          upNext = {
+            subjectName: def.name,
+            topic: `${det.topicName} (Class ${det.topicClassNum} of ${det.topicTotal})`
+          };
+          break;
+        }
+      }
+
+      return { slots, upNext };
+    }
+
+    /* =========================================================
+       4. RENDERING: HEADER & TODAY TAB
+       ========================================================= */
+    function renderHeader() {
+      const daysLeft = getDaysUntil(TARGET_EXPIRY);
+      document.getElementById('headerCountdown').textContent = daysLeft + 'd to Aug 1, 2027';
+
+      let total = 0, done = 0;
+      SUBJECT_DEFS.forEach(s => {
+        total += s.total;
+        done += getSubjectDoneCount(s.id);
+      });
+      const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+      document.getElementById('headerProgressText').textContent = `${done} / ${total} classes completed`;
+      document.getElementById('headerProgressPct').textContent = pct + '%';
+      const bar = document.getElementById('headerProgressBar');
+      bar.style.width = pct + '%';
+      bar.classList.toggle('complete', pct >= 100);
+    }
+
+    function renderToday() {
+      renderHeader();
+      document.getElementById('currentDateLabel').textContent = formatDisplayDate(state.currentDate);
+
+      // Backlog Box
+      const bCard = document.getElementById('backlogCard');
+      const bVal = document.getElementById('backlogCountVal');
+      const bStatus = document.getElementById('backlogStatusText');
+      bVal.textContent = state.backlog;
+      bCard.classList.remove('backlog-green', 'backlog-yellow', 'backlog-red');
+      if (state.backlog <= 3) {
+        bCard.classList.add('backlog-green');
+        bStatus.textContent = state.backlog === 0 ? 'All Clear (0)' : 'Safe Zone (0–3)';
+      } else if (state.backlog <= 9) {
+        bCard.classList.add('backlog-yellow');
+        bStatus.textContent = 'Yellow Alert (4–9)';
+      } else {
+        bCard.classList.add('backlog-red');
+        bStatus.textContent = 'Red Alert (10+)';
+      }
+
+      // Action toggles
+      const holBtn = document.getElementById('holidayToggleBtn');
+      holBtn.classList.toggle('active-holiday', state.isHoliday);
+      document.getElementById('holidayBtnText').textContent = state.isHoliday ? 'Holiday Active (0 Penalty)' : 'Mark Holiday';
+
+      const friBtn = document.getElementById('fridayToggleBtn');
+      friBtn.classList.toggle('active-friday', state.fridayMode);
+      document.getElementById('fridayBtnText').textContent = state.fridayMode ? 'Friday (Jumma) On' : 'Friday Mode: Off';
+
+      // Active Test Banner
+      const banner = document.getElementById('testPriorityBanner');
+      if (state.tests.length > 0) {
+        const t = state.tests[0];
+        const dLeft = getDaysUntil(new Date(t.date + 'T00:00:00'));
+        banner.style.display = 'block';
+        banner.style.background = 'var(--primary-light)';
+        banner.style.borderColor = 'var(--primary-border)';
+        banner.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <div>
+              <div style="font-size:11px; font-weight:800; color:var(--primary); text-transform:uppercase;">Test Priority Active</div>
+              <div style="font-size:14px; font-weight:800;">${escapeHtml(t.name)}</div>
+            </div>
+            <span class="badge badge-amber">${dLeft}d left</span>
+          </div>
+        `;
+      } else {
+        banner.style.display = 'none';
+      }
+
+      // Daily Slots
+      const { slots, upNext } = computeTodaySchedule();
+      const container = document.getElementById('dailySlotsContainer');
+
+      if (state.isHoliday) {
+        container.innerHTML = `
+          <div class="card" style="text-align:center; padding:26px 16px; background:var(--amber-light); border-color:var(--amber-border);">
+            <div style="font-size:26px; margin-bottom:6px;">&#9728;&#65039;</div>
+            <div style="font-size:16px; font-weight:800; color:var(--amber);">Zero-Class Holiday Mode</div>
+            <p style="font-size:13px; color:var(--text-muted); margin-top:4px;">
+              No classes scheduled today. Your timetable will shift forward tomorrow with <strong>0 Backlog penalty</strong>.
+            </p>
+          </div>
+        `;
+      } else {
+        const visibleSlots = state.fridayMode ? slots.slice(0, 2) : slots;
+        let html = visibleSlots.map(slot => {
+          const tState = timers[slot.key] || { remaining: 7200, running: false, open: false };
+          return `
+            <div class="slot-card ${slot.done ? 'done' : ''}">
+              <div class="slot-top">
+                <button class="check-btn ${slot.done ? 'checked' : ''}" onclick="toggleTodaySlot('${slot.subjectId}', ${slot.flatIdx}, ${!slot.done})">&#10003;</button>
+                <div style="flex:1; min-width:0;">
+                  <div class="slot-time">${slot.time} &bull; 1x (2h)</div>
+                  <div class="slot-subject">${escapeHtml(slot.subjectName)}</div>
+                  <div class="slot-topic">${escapeHtml(slot.topic)}</div>
+                </div>
+              </div>
+              <div class="slot-actions">
+                <span class="badge ${slot.done ? 'badge-emerald' : 'badge-slate'}">${slot.done ? 'Completed' : 'Pending'}</span>
+                <button class="btn btn-sm btn-outline" onclick="toggleTimerBox('${slot.key}')">&#9201; 2h Timer</button>
+              </div>
+              <div class="timer-box ${tState.open ? 'open' : ''}" id="timer-box-${cssSafe(slot.key)}">
+                <div class="timer-display" id="timer-disp-${cssSafe(slot.key)}">${formatTimer(tState.remaining)}</div>
+                <div style="display:flex; justify-content:center; gap:8px;">
+                  <button class="btn btn-sm btn-primary" id="timer-btn-${cssSafe(slot.key)}" onclick="startPauseTimer('${slot.key}')">${tState.running ? 'Pause' : 'Start'}</button>
+                  <button class="btn btn-sm btn-outline" onclick="resetTimer('${slot.key}')">Reset</button>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        if (state.fridayMode) {
+          html += `
+            <div class="special-slot">
+              <div>
+                <div style="font-size:11px; font-weight:800; color:var(--emerald);">12:15 – 2:15 PM</div>
+                <div style="font-size:14px; font-weight:800;">Jumma Break &amp; Lunch</div>
+              </div>
+              <span class="badge badge-emerald">Friday Rule</span>
+            </div>
+            <div class="special-slot">
+              <div>
+                <div style="font-size:11px; font-weight:800; color:var(--primary);">2:15 – 6:00 PM</div>
+                <div style="font-size:14px; font-weight:800;">Weekly Revision + Mixed MCQs</div>
+              </div>
+              <span class="badge badge-indigo">Revision</span>
+            </div>
+          `;
+        }
+        container.innerHTML = html;
+      }
+
+      // Up Next Queue
+      const qBox = document.getElementById('queuedNextBox');
+      if (upNext) {
+        qBox.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+            <div>
+              <div style="font-size:11px; font-weight:800; color:var(--text-muted); text-transform:uppercase;">Up Next Queue</div>
+              <div style="font-size:14px; font-weight:800; margin-top:2px;">${escapeHtml(upNext.subjectName)}</div>
+              <div style="font-size:12px; color:var(--text-muted);">${escapeHtml(upNext.topic)}</div>
+            </div>
+            <span class="badge badge-indigo">Queued</span>
+          </div>
+        `;
+      }
+
+      // Night Bonus Slot
+      const nightEl = document.getElementById('nightBonusContainer');
+      if (state.nightBonusEnabled && !state.isHoliday) {
+        nightEl.style.display = 'block';
+        nightEl.innerHTML = `
+          <div class="slot-card ${state.nightBonusDone ? 'done' : ''}" style="border-style:dashed;">
+            <div class="slot-top">
+              <button class="check-btn ${state.nightBonusDone ? 'checked' : ''}" onclick="toggleNightBonusDone()">&#10003;</button>
+              <div>
+                <div class="slot-time">9:00 – 11:00 PM &bull; Optional Night Bonus</div>
+                <div class="slot-subject">Grade-3rd Common Topic</div>
+                <div class="slot-topic">Rajasthan Geo / History / Art &amp; Culture (0 Backlog if skipped)</div>
+              </div>
+            </div>
+          </div>
+        `;
+      } else {
+        nightEl.style.display = 'none';
+      }
+    }
+
+    function toggleTodaySlot(subjId, flatIdx, markDone) {
+      setClassDone(subjId, flatIdx, markDone, true);
+      saveState();
+      renderToday();
+      showToast(markDone ? 'Class ticked & synced to Syllabus!' : 'Class unmarked');
+    }
+
+    function adjustBacklog(delta) {
+      state.backlog = Math.max(0, state.backlog + delta);
+      saveState();
+      renderToday();
+    }
+
+    function toggleHoliday() {
+      state.isHoliday = !state.isHoliday;
+      saveState();
+      renderToday();
+    }
+
+    function toggleFridayMode() {
+      state.fridayMode = !state.fridayMode;
+      saveState();
+      renderToday();
+    }
+
+    function toggleNightBonusDone() {
+      state.nightBonusDone = !state.nightBonusDone;
+      saveState();
+      renderToday();
+    }
+
+    function endDayAndAdvance() {
+      Object.keys(timers).forEach(k => {
+        if (timers[k].interval) clearInterval(timers[k].interval);
+        timers[k].running = false;
+      });
+
+      const { slots } = computeTodaySchedule();
+      const activeSlots = state.fridayMode ? slots.slice(0, 2) : slots;
+      let missed = 0;
+
+      if (!state.isHoliday) {
+        missed = activeSlots.filter(s => !s.done).length;
+        state.backlog += missed;
+      }
+
+      const d = new Date(state.currentDate + 'T00:00:00');
+      d.setDate(d.getDate() + 1);
+      // Use local date parts: toISOString() converts to UTC, which is still the previous day in IST
+      state.currentDate = [d.getFullYear(), String(d.getMonth() + 1).padStart(2, '0'), String(d.getDate()).padStart(2, '0')].join('-');
+      state.fridayMode = (d.getDay() === 5);
+      state.isHoliday = false;
+      state.nightBonusDone = false;
+      state.todayDoneKeys = [];
+
+      saveState();
+      renderToday();
+      showToast(missed > 0 ? `Advanced! ${missed} missed class(es) added to Backlog.` : 'Tomorrow\'s 2+1+1 schedule is ready!');
+    }
+
+    /* =========================================================
+       5. BUILT-IN 2-HOUR (120:00) 1x STUDY TIMER
+       ========================================================= */
+    function cssSafe(str) { return str.replace(/[^a-zA-Z0-9_-]/g, '_'); }
+    function formatTimer(sec) {
+      const m = Math.floor(sec / 60), s = sec % 60;
+      return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+    }
+
+    function toggleTimerBox(key) {
+      if (!timers[key]) timers[key] = { remaining: 7200, running: false, open: false, interval: null };
+      timers[key].open = !timers[key].open;
+      const el = document.getElementById('timer-box-' + cssSafe(key));
+      if (el) el.classList.toggle('open', timers[key].open);
+    }
+
+    function startPauseTimer(key) {
+      if (!timers[key]) timers[key] = { remaining: 7200, running: false, open: true, interval: null };
+      const t = timers[key];
+      const btn = document.getElementById('timer-btn-' + cssSafe(key));
+      if (t.running) {
+        clearInterval(t.interval);
+        t.running = false;
+        if (btn) btn.textContent = 'Start';
+      } else {
+        t.running = true;
+        if (btn) btn.textContent = 'Pause';
+        t.interval = setInterval(() => {
+          if (t.remaining > 0) {
+            t.remaining -= 1;
+            const disp = document.getElementById('timer-disp-' + cssSafe(key));
+            if (disp) disp.textContent = formatTimer(t.remaining);
+          } else {
+            clearInterval(t.interval);
+            t.running = false;
+            showToast('2-Hour 1x Class Timer Complete!');
+          }
+        }, 1000);
+      }
+    }
+
+    function resetTimer(key) {
+      if (!timers[key]) return;
+      clearInterval(timers[key].interval);
+      timers[key].running = false;
+      timers[key].remaining = 7200;
+      const disp = document.getElementById('timer-disp-' + cssSafe(key));
+      const btn = document.getElementById('timer-btn-' + cssSafe(key));
+      if (disp) disp.textContent = '120:00';
+      if (btn) btn.textContent = 'Start';
+    }
+
+    /* =========================================================
+       6. TAB 2: SYLLABUS & EXPANDABLE CLASS-BY-CLASS DRAWER
+       ========================================================= */
+    const CATEGORIES = ['All', 'Rajasthan Special', 'History', 'Geo/Polity/Eco', 'Science & Tech', 'Mains Core', 'Paper-IV & Aptitude'];
+
+    function renderSyllabus() {
+      document.getElementById('categoryPills').innerHTML = CATEGORIES.map(c =>
+        `<button class="filter-pill ${activeCategory === c ? 'active' : ''}" onclick="setCategory('${c}')">${c}</button>`
+      ).join('');
+
+      const q = (document.getElementById('syllabusSearch').value || '').toLowerCase().trim();
+      const filtered = SUBJECT_DEFS.filter(s => {
+        const matchCat = activeCategory === 'All' || s.category === activeCategory;
+        const matchQ = !q || s.name.toLowerCase().includes(q) || s.category.toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+
+      const listEl = document.getElementById('syllabusListContainer');
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<div class="card" style="text-align:center; color:var(--text-muted);">No matching subjects found.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(s => {
+        const done = getSubjectDoneCount(s.id);
+        const pct = Math.round((done / s.total) * 100);
+        const isComplete = done >= s.total;
+        const pdf = !!state.pdfSaved[s.id];
+        const rev = state.revisions[s.id] || 0;
+        return `
+          <div class="subject-card">
+            <div class="subject-click-area" onclick="openSubjectDrawer('${s.id}')">
+              <div class="subject-top">
+                <div>
+                  <div class="subject-name">${escapeHtml(s.name)}</div>
+                  <div class="subject-meta">
+                    <span class="badge badge-slate">${s.category}</span>
+                    ${s.grade3 ? '<span class="badge badge-amber">Grade-3rd</span>' : ''}
+                    ${s.live ? '<span class="badge badge-rose">Live</span>' : ''}
+                    ${s.max1 ? '<span class="badge badge-indigo">Max 1/day</span>' : ''}
+                  </div>
+                </div>
+                <span class="badge ${isComplete ? 'badge-emerald' : 'badge-indigo'}">${done}/${s.total} &rsaquo;</span>
+              </div>
+              <div class="progress-track" style="margin-top:9px;">
+                <div class="progress-fill ${isComplete ? 'complete' : ''}" style="width:${pct}%;"></div>
+              </div>
+            </div>
+            <div class="subject-footer">
+              <button class="btn btn-sm btn-primary" onclick="openSubjectDrawer('${s.id}')">Open Classes</button>
+              <div style="display:flex; gap:6px;">
+                <button class="btn btn-sm ${pdf ? 'btn-emerald' : 'btn-outline'}" onclick="togglePdf('${s.id}')">${pdf ? '&#10003; PDF Saved' : 'PDF'}</button>
+                <button class="btn btn-sm btn-amber" onclick="incRev('${s.id}')">Rev: ${rev}x +1</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function setCategory(c) { activeCategory = c; renderSyllabus(); }
+    function togglePdf(id) { state.pdfSaved[id] = !state.pdfSaved[id]; saveState(); renderSyllabus(); }
+    function incRev(id) { state.revisions[id] = (state.revisions[id] || 0) + 1; saveState(); renderSyllabus(); }
+
+    function openSubjectDrawer(subjId) {
+      activeDrawerSubjectId = subjId;
+      document.getElementById('hideCompletedToggle').checked = !!state.hideCompletedInDrawer;
+      renderDrawerContent();
+      document.getElementById('subjectDrawer').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeSubjectDrawer() {
+      document.getElementById('subjectDrawer').classList.remove('open');
+      document.body.style.overflow = '';
+      activeDrawerSubjectId = null;
+      renderHeader();
+      renderSyllabus();
+    }
+
+    function toggleHideCompleted(val) {
+      state.hideCompletedInDrawer = val;
+      saveState();
+      renderDrawerContent();
+    }
+
+    function renderDrawerContent() {
+      const def = SUBJECT_DEFS.find(s => s.id === activeDrawerSubjectId);
+      if (!def) return;
+
+      const doneCount = getSubjectDoneCount(def.id);
+      const pct = Math.round((doneCount / def.total) * 100);
+      document.getElementById('drawerSubjTitle').textContent = def.name;
+      document.getElementById('drawerSubjStats').textContent = `${doneCount} / ${def.total} classes completed (${def.total - doneCount} upcoming)`;
+      const bar = document.getElementById('drawerProgressBar');
+      bar.style.width = pct + '%';
+      bar.classList.toggle('complete', pct >= 100);
+
+      const hideDone = !!state.hideCompletedInDrawer;
+      let flatCursor = 0;
+      let html = '';
+
+      def.topics.forEach(([tName, tCount]) => {
+        const startIdx = flatCursor + 1;
+        flatCursor += tCount;
+
+        let rowsHtml = '';
+        let topicDoneCount = 0;
+        for (let i = 0; i < tCount; i++) {
+          const flatIdx = startIdx + i;
+          const done = isClassDone(def.id, flatIdx);
+          if (done) topicDoneCount++;
+          if (hideDone && done) continue;
+
+          rowsHtml += `
+            <div class="class-row ${done ? 'is-done' : ''}" onclick="toggleDrawerClass('${def.id}', ${flatIdx})">
+              <div>
+                <div style="font-size:13px; font-weight:700; ${done ? 'text-decoration:line-through; color:var(--emerald);' : ''}">
+                  Class ${i + 1} <span style="color:var(--text-muted); font-weight:500;">(Overall #${flatIdx})</span>
+                </div>
+              </div>
+              <div class="check-btn ${done ? 'checked' : ''}" style="width:24px; height:24px;">&#10003;</div>
+            </div>
+          `;
+        }
+
+        // If all classes in this topic are hidden, skip rendering the empty group
+        if (hideDone && !rowsHtml) return;
+
+        html += `
+          <div class="topic-group">
+            <div class="topic-group-header">
+              <div style="font-size:13px; font-weight:800; color:var(--text);">${escapeHtml(tName)}</div>
+              <span class="badge ${topicDoneCount === tCount ? 'badge-emerald' : 'badge-indigo'}">${topicDoneCount}/${tCount}</span>
+            </div>
+            <div>${rowsHtml}</div>
+          </div>
+        `;
+      });
+
+      if (!html) {
+        html = `<div class="card" style="text-align:center; color:var(--emerald); font-weight:700;">All ${def.total} classes in ${escapeHtml(def.name)} are completed!</div>`;
+      }
+
+      document.getElementById('drawerClassList').innerHTML = html;
+    }
+
+    function toggleDrawerClass(subjId, flatIdx) {
+      const nextDone = !isClassDone(subjId, flatIdx);
+      setClassDone(subjId, flatIdx, nextDone, false);
+      saveState();
+      renderHeader();
+      renderDrawerContent();
+    }
+
+    /* =========================================================
+       7. TAB 3: PRE / MAINS SPLITTER & 3-POINT UPGRADE
+       ========================================================= */
+    function autoClassifyTopic(name) {
+      const n = name.toLowerCase();
+      if (n.includes('blood') || n.includes('coding') || n.includes('ratio') || n.includes('reasoning') || n.includes('maths')) return 'pre';
+      if (n.includes('ethics') || n.includes('vyavahar') || n.includes('sociology') || n.includes('essay') || n.includes('audit')) return 'mains';
+      return 'both';
+    }
+
+    function addNewTopic() {
+      const inp = document.getElementById('newTopicInput');
+      const name = inp.value.trim();
+      if (!name) { showToast('Enter a topic name first'); return; }
+      let type = document.getElementById('newTopicType').value;
+      if (type === 'auto') type = autoClassifyTopic(name);
+
+      state.topics.unshift({
+        id: 't_' + Date.now(), name, subject: 'Custom Topic', type,
+        preDone: false, qaDone: false, awDone: false,
+        q2: `Define the core concept and significance of "${name}" in 15 words.`,
+        q5: `Explain the key features and relevance of "${name}" in the RAS context (50 words).`,
+        q10: `Critically analyze "${name}" with suitable examples, challenges, and way forward (100 words).`,
+        upgrades: ['', '', '']
+      });
+      inp.value = '';
+      saveState();
+      renderPreMains();
+      showToast('Topic added & split!');
+    }
+
+    function setPreMainsTab(tab) {
+      activePreMainsTab = tab;
+      document.getElementById('subTabMains').classList.toggle('active', tab === 'mains');
+      document.getElementById('subTabPre').classList.toggle('active', tab === 'pre');
+      renderPreMains();
+    }
+
+    function setPreMainsFilter(f) {
+      activePreMainsFilter = f;
+      document.getElementById('pmFilterPending').classList.toggle('active', f === 'pending');
+      document.getElementById('pmFilterCompleted').classList.toggle('active', f === 'completed');
+      document.getElementById('pmFilterAll').classList.toggle('active', f === 'all');
+      renderPreMains();
+    }
+
+    function renderPreMains() {
+      const list = state.topics.filter(t => {
+        const inTab = activePreMainsTab === 'pre' ? (t.type === 'pre' || t.type === 'both') : (t.type === 'mains' || t.type === 'both');
+        if (!inTab) return false;
+        const done = activePreMainsTab === 'pre' ? t.preDone : (t.qaDone && t.awDone);
+        if (activePreMainsFilter === 'pending') return !done;
+        if (activePreMainsFilter === 'completed') return done;
+        return true;
+      });
+
+      const el = document.getElementById('preMainsListContainer');
+      if (list.length === 0) {
+        el.innerHTML = `<div class="card" style="text-align:center; color:var(--text-muted);">No topics in this queue.</div>`;
+        return;
+      }
+
+      if (activePreMainsTab === 'pre') {
+        el.innerHTML = list.map(t => `
+          <div class="card" style="display:flex; align-items:center; gap:12px;">
+            <button class="check-btn ${t.preDone ? 'checked' : ''}" onclick="toggleTopicPre('${t.id}')">&#10003;</button>
+            <div style="flex:1;">
+              <div style="font-size:15px; font-weight:800; ${t.preDone ? 'text-decoration:line-through; color:var(--emerald);' : ''}">${escapeHtml(t.name)}</div>
+              <div style="font-size:12px; color:var(--text-muted);">${escapeHtml(t.subject)} &bull; Book MCQs</div>
+            </div>
+            <span class="badge ${t.preDone ? 'badge-emerald' : 'badge-amber'}">${t.preDone ? 'Done' : 'Pending'}</span>
+          </div>
+        `).join('');
+      } else {
+        el.innerHTML = list.map(t => {
+          const isOpen = !!expandedTopicIds[t.id];
+          const isDone = t.qaDone && t.awDone;
+          return `
+            <div class="card">
+              <div style="display:flex; justify-content:space-between; align-items:center; cursor:pointer;" onclick="toggleTopicExpand('${t.id}')">
+                <div>
+                  <div style="font-size:15px; font-weight:800;">${escapeHtml(t.name)}</div>
+                  <div style="font-size:12px; color:var(--text-muted);">${escapeHtml(t.subject)} &bull; Tap for RAS 2026 Questions</div>
+                </div>
+                <span class="badge ${isDone ? 'badge-emerald' : 'badge-indigo'}">${isDone ? 'Done' : (isOpen ? 'Hide' : 'Open')}</span>
+              </div>
+              ${isOpen ? `
+                <div style="margin-top:12px; padding-top:12px; border-top:1px solid var(--border);">
+                  <div class="q-box"><span class="q-tag">2 Marks (15 Words)</span>${escapeHtml(t.q2)}</div>
+                  <div class="q-box"><span class="q-tag">5 Marks (50 Words)</span>${escapeHtml(t.q5)}</div>
+                  <div class="q-box"><span class="q-tag">10 Marks (100 Words)</span>${escapeHtml(t.q10)}</div>
+
+                  <div style="display:flex; gap:8px; margin:10px 0;">
+                    <button class="btn btn-sm ${t.qaDone ? 'btn-emerald' : 'btn-outline'}" style="flex:1;" onclick="toggleTopicMains('${t.id}', 'qaDone')">${t.qaDone ? '&#10003; Q&amp;A Solved' : 'Q&amp;A Solved'}</button>
+                    <button class="btn btn-sm ${t.awDone ? 'btn-emerald' : 'btn-outline'}" style="flex:1;" onclick="toggleTopicMains('${t.id}', 'awDone')">${t.awDone ? '&#10003; Writing Done' : 'Answer Writing Done'}</button>
+                  </div>
+
+                  <div style="display:grid; grid-template-columns:1fr auto; gap:6px;">
+                    <button class="btn btn-primary btn-sm" onclick="copyGeminiPrompt('${t.id}')">&#128203; Copy Prompt for Gemini</button>
+                    <a href="https://gemini.google.com/app" target="_blank" rel="noopener" class="btn btn-amber btn-sm">Open Gemini &rarr;</a>
+                  </div>
+
+                  <div class="upgrade-box">
+                    <div style="font-size:12px; font-weight:800; color:var(--amber);">My 3 Upgrade Points Log</div>
+                    <input type="text" class="upgrade-input" placeholder="1. Content / Facts / Article value-add..." value="${escapeHtml((t.upgrades||[])[0] || '')}" oninput="saveUpgrade('${t.id}', 0, this.value)" />
+                    <input type="text" class="upgrade-input" placeholder="2. Structure / Flowchart improvement..." value="${escapeHtml((t.upgrades||[])[1] || '')}" oninput="saveUpgrade('${t.id}', 1, this.value)" />
+                    <input type="text" class="upgrade-input" placeholder="3. Presentation / Word-limit tip..." value="${escapeHtml((t.upgrades||[])[2] || '')}" oninput="saveUpgrade('${t.id}', 2, this.value)" />
+                  </div>
+                </div>
+              ` : ''}
+            </div>
+          `;
+        }).join('');
+      }
+    }
+
+    function toggleTopicPre(id) { const t = state.topics.find(x => x.id === id); if (t) { t.preDone = !t.preDone; saveState(); renderPreMains(); } }
+    function toggleTopicExpand(id) { expandedTopicIds[id] = !expandedTopicIds[id]; renderPreMains(); }
+    function toggleTopicMains(id, f) { const t = state.topics.find(x => x.id === id); if (t) { t[f] = !t[f]; saveState(); renderPreMains(); } }
+    function saveUpgrade(id, idx, val) { const t = state.topics.find(x => x.id === id); if (t) { if (!t.upgrades) t.upgrades = ['','','']; t.upgrades[idx] = val; saveState(); } }
+
+    function copyGeminiPrompt(id) {
+      const t = state.topics.find(x => x.id === id);
+      if (!t) return;
+      const txt = `Evaluate my RAS Mains 2026 answer on "${t.name}".\nQuestions:\n- 2 Marks (15w): ${t.q2}\n- 5 Marks (50w): ${t.q5}\n- 10 Marks (100w): ${t.q10}\n\nPlease give strict RPSC marks, mistakes, and EXACTLY 3 Upgrade Points:\n1. Content/Facts Value-Add\n2. Structure/Flowchart Improvement\n3. Presentation/Word-Limit Tip`;
+      showToast(copyToClipboard(txt) ? 'Prompt copied! Tap Open Gemini & paste with your photo.' : 'Copy failed');
+    }
+
+    /* =========================================================
+       8. TAB 4: TESTS, SETTINGS & FIREBASE REST SYNC
+       ========================================================= */
+    function renderTestsTab() {
+      document.getElementById('testSubjectPicker').innerHTML = SUBJECT_DEFS.filter(s => getSubjectDoneCount(s.id) < s.total).map(s => `
+        <label class="pick-item">
+          <input type="checkbox" value="${s.id}" class="test-subj-cb" />
+          <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${escapeHtml(s.name)}</span>
+        </label>
+      `).join('');
+
+      document.getElementById('nightBonusToggle').checked = !!state.nightBonusEnabled;
+      document.getElementById('fbUrlInput').value = (state.syncConfig && state.syncConfig.url) || '';
+      document.getElementById('fbCodeInput').value = (state.syncConfig && state.syncConfig.code) || '';
+      document.getElementById('fbAutoSyncToggle').checked = !!(state.syncConfig && state.syncConfig.auto);
+      updateSyncBadge();
+
+      const listEl = document.getElementById('upcomingTestsList');
+      if (state.tests.length === 0) {
+        listEl.innerHTML = `<div style="font-size:13px; color:var(--text-muted);">No test priorities set yet.</div>`;
+      } else {
+        listEl.innerHTML = state.tests.map(t => `
+          <div style="display:flex; justify-content:space-between; align-items:center; padding:8px 0; border-bottom:1px solid var(--surface-soft);">
+            <div>
+              <div style="font-size:14px; font-weight:800;">${escapeHtml(t.name)}</div>
+              <div style="font-size:12px; color:var(--text-muted);">${formatDisplayDate(t.date)} &bull; ${t.subjectIds.length} subject(s)</div>
+            </div>
+            <button class="btn btn-sm btn-rose-outline" onclick="deleteTest('${t.id}')">&times;</button>
+          </div>
+        `).join('');
+      }
+    }
+
+    function applyTestPriority() {
+      const name = document.getElementById('testNameInput').value.trim() || 'Monthly RAS Test';
+      const date = document.getElementById('testDateInput').value;
+      if (!date) { showToast('Please select a Test Date'); return; }
+
+      const ids = Array.from(document.querySelectorAll('.test-subj-cb:checked')).map(c => c.value);
+      const pasted = (document.getElementById('testSyllabusText').value || '').toLowerCase();
+      if (pasted) {
+        SUBJECT_DEFS.forEach(s => {
+          const words = s.name.toLowerCase().split(/[\s()]+/).filter(w => w.length > 3);
+          if (words.some(w => pasted.includes(w)) && !ids.includes(s.id)) ids.push(s.id);
+        });
+      }
+      if (ids.length === 0) { showToast('Select at least 1 subject or paste syllabus'); return; }
+
+      state.tests.unshift({ id: 'test_' + Date.now(), name, date, subjectIds: ids });
+      state.prioritySubjectIds = ids;
+      document.getElementById('testNameInput').value = '';
+      document.getElementById('testSyllabusText').value = '';
+      saveState();
+      renderTestsTab();
+      showToast('Test Priority Applied! Check Today tab.');
+    }
+
+    function deleteTest(id) {
+      state.tests = state.tests.filter(t => t.id !== id);
+      state.prioritySubjectIds = state.tests.length > 0 ? state.tests[0].subjectIds : [];
+      saveState();
+      renderTestsTab();
+    }
+
+    function toggleNightBonus(val) {
+      state.nightBonusEnabled = val;
+      saveState();
+      showToast(val ? 'Night Bonus Slot enabled' : 'Night Bonus Slot hidden');
+    }
+
+    // Non-Blocking Firebase Realtime Database REST Sync
+    function saveSyncConfig() {
+      const url = document.getElementById('fbUrlInput').value.trim().replace(/\/+$/, '');
+      const code = document.getElementById('fbCodeInput').value.trim().replace(/[^a-zA-Z0-9_-]/g, '');
+      const auto = document.getElementById('fbAutoSyncToggle').checked;
+      state.syncConfig = { url, code, auto };
+      saveState(true);
+      updateSyncBadge();
+    }
+
+    function updateSyncBadge() {
+      const badge = document.getElementById('syncStatusBadge');
+      if (state.syncConfig && state.syncConfig.url && state.syncConfig.code) {
+        badge.textContent = state.syncConfig.auto ? 'Auto-Sync ON' : 'Configured';
+        badge.className = 'badge badge-emerald';
+      } else {
+        badge.textContent = 'Local Only';
+        badge.className = 'badge badge-slate';
+      }
+    }
+
+    async function pushToFirebase(silent) {
+      saveSyncConfig();
+      const { url, code } = state.syncConfig;
+      if (!url || !code) { if (!silent) showToast('Enter Firebase URL & Sync Code first'); return; }
+      try {
+        const res = await fetch(`${url}/trackras/${code}.json`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(state)
+        });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        if (!silent) showToast('Synced to Cloud successfully!');
+      } catch (e) {
+        if (!silent) showToast('Cloud Push failed — check DB URL & rules');
+      }
+    }
+
+    async function pullFromFirebase() {
+      saveSyncConfig();
+      const { url, code } = state.syncConfig;
+      if (!url || !code) { showToast('Enter Firebase URL & Sync Code first'); return; }
+      try {
+        const res = await fetch(`${url}/trackras/${code}.json`);
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        if (data && data.completed) {
+          state = Object.assign(getInitialState(), data, { syncConfig: state.syncConfig });
+          saveState(true);
+          renderToday();
+          renderTestsTab();
+          showToast('Pulled latest data from Cloud!');
+        } else {
+          showToast('No cloud backup found for this Sync Code');
+        }
+      } catch (e) {
+        showToast('Cloud Pull failed — check DB URL & internet');
+      }
+    }
+
+    /* =========================================================
+       9. BACKUP, RESTORE, UTILITIES & INIT
+       ========================================================= */
+    function exportBackup() {
+      const json = JSON.stringify(state, null, 2);
+      copyToClipboard(json);
+      try {
+        const blob = new Blob([json], { type: 'application/json' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'TrackRAS_Backup_' + state.currentDate + '.json';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+      } catch (e) {}
+      showToast('Backup exported & copied!');
+    }
+
+    function openImportModal() { document.getElementById('importJsonText').value = ''; document.getElementById('importModal').classList.add('open'); }
+    function handleImportFile(e) {
+      const f = e.target.files[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = ev => { document.getElementById('importJsonText').value = ev.target.result; };
+      r.readAsText(f);
+    }
+
+    function confirmImport() {
+      try {
+        const parsed = JSON.parse(document.getElementById('importJsonText').value.trim());
+        if (!parsed || !parsed.completed) throw new Error('Invalid');
+        state = Object.assign(getInitialState(), parsed);
+        saveState();
+        closeModal('importModal');
+        renderToday();
+        showToast('Backup restored!');
+      } catch (e) {
+        showToast('Invalid JSON backup');
+      }
+    }
+
+    function openResetModal() { document.getElementById('resetModal').classList.add('open'); }
+    function confirmReset() {
+      state = getInitialState();
+      saveState(true);
+      closeModal('resetModal');
+      renderToday();
+      renderTestsTab();
+      showToast('TrackRAS reset to initial state');
+    }
+
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+    function switchTab(tab) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('tab-' + tab).classList.add('active');
+      document.querySelector('.nav-btn[data-tab="' + tab + '"]').classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      if (tab === 'today') renderToday();
+      if (tab === 'syllabus') renderSyllabus();
+      if (tab === 'premains') renderPreMains();
+      if (tab === 'tests') renderTestsTab();
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2500);
+    }
+
+    function copyToClipboard(text) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.top = '-9999px';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        const ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        return ok;
+      } catch (e) { return false; }
+    }
+
+    function formatDisplayDate(iso) {
+      return new Date(iso + 'T00:00:00').toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
+    }
+
+    function getDaysUntil(targetDateObj) {
+      const now = new Date(state.currentDate + 'T00:00:00');
+      return Math.max(0, Math.ceil((targetDateObj - now) / (1000 * 60 * 60 * 24)));
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderToday();
+    });
+  </script>
+</body>
+</html>
